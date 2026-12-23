@@ -4,7 +4,7 @@ About 971,000 people living in Australia in June 2025 were born in India, level 
 
 - **India and England are neck and neck.** The June 2025 estimates are 971,020 people born in India and 970,950 born in England, a gap of 70. The Australian Bureau of Statistics says it is the first time on record that the Indian-born have been the largest overseas-born group.
 - **32% of people in Australia were born overseas, the highest share since 1891.** That is 8.8 million of 27.6 million people. The share fell to 10% in 1947.
-- **Southern and Central Asia has overtaken North-West Europe.** People born in the Asian region, which includes India, Nepal and Sri Lanka, rose from 160,000 in 1996 to more than 1.7 million in 2025. The European region, which includes the UK and Ireland, stayed at about 1.5 million and fell behind in 2024.
+- **Southern and Central Asia has overtaken North-West Europe.** People born in the Asian region, which includes India, Nepal and Sri Lanka, rose from 160,000 in 1996 to more than 1.7 million in 2025. The North-West Europe region, which includes the UK and Ireland, stayed between 1.5 and 1.6 million and was overtaken in 2024.
 - **Italy has dropped from third place to eleventh** among overseas birthplaces, from 250,000 people in 1996 to 153,000 in 2025.
 
 ## Data
@@ -19,7 +19,7 @@ About 971,000 people living in Australia in June 2025 were born in India, level 
 - Every figure is rounded to the nearest 10, so the birthplaces add up to within about 200 of the total.
 - China excludes Hong Kong, Macau and Taiwan, which have their own rows, as do England, Scotland, Wales and Northern Ireland.
 - South Sudan is zero before 2011, Kosovo before 2009 and Timor-Leste before 2001.
-- The overseas share up to 1991 comes from census counts, with the years between censuses filled in. The step up in 1992 is partly a change of method.
+- The overseas share up to 1991 comes from census counts, with the years between censuses apparently filled in. The step up in 1992 is partly a change of method.
 
 ## Source and licence
 
