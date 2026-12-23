@@ -81,7 +81,7 @@
           {
             "name": "country",
             "type": "string",
-            "description": "Country, territory or part of the United Kingdom where the person was born, as named by the Australian Bureau of Statistics. Australia is one of the rows; there are no rows for totals or groups of countries. 'nec' means other places in that area not listed separately."
+            "description": "Country, territory or part of the United Kingdom where the person was born, as named by the Australian Bureau of Statistics. Australia is one of the rows; there are no rows for totals or groups of countries. 'nec' means other places in that area not listed separately. The bureau says its Isle of Man figures for 2012 to 2015 are too low."
           },
           {
             "name": "region",

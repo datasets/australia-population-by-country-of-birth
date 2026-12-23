@@ -18,7 +18,7 @@ About 971,000 people living in Australia in June 2025 were born in India, level 
 - Figures for 2025 are preliminary and those for 2022 to 2024 may be revised, so the order of India and England could change.
 - Every figure is rounded to the nearest 10, so the birthplaces add up to within about 200 of the total.
 - China excludes Hong Kong, Macau and Taiwan, which have their own rows, as do England, Scotland, Wales and Northern Ireland.
-- South Sudan is zero before 2011, Kosovo before 2009 and Timor-Leste before 2001. The bureau says its Isle of Man figures for 2012 to 2015 are too low.
+- South Sudan is zero before 2011, Kosovo before 2009 and Timor-Leste before 2001.
 - The overseas share up to 1991 comes from census counts, with the years between censuses filled in. The step up in 1992 is partly a change of method.
 
 ## Source and licence
