@@ -1,0 +1,539 @@
+{
+  "name": "australia-population-by-country-of-birth",
+  "title": "Australia Population by Country of Birth",
+  "description": "Almost a third of people in Australia were born overseas, the highest share since 1891, and India has drawn level with England as the top overseas birthplace, at about 970,000 people each. People living in Australia by country of birth and sex, every year since 1996.",
+  "keywords": [
+    "Australia population by country of birth",
+    "Indian-born population in Australia",
+    "overseas-born population Australia",
+    "Australia immigration statistics by country",
+    "migrants in Australia by country",
+    "percentage of Australians born overseas",
+    "English-born Australians",
+    "Chinese-born population in Australia"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International: credit the Australian Bureau of Statistics",
+      "path": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Australian Bureau of Statistics, Australia's population by country of birth",
+      "path": "https://www.abs.gov.au/statistics/people/population/australias-population-country-birth/latest-release"
+    },
+    {
+      "title": "Australian Bureau of Statistics, Data API, dataflow ERP_COB (estimated resident population by country of birth, age and sex)",
+      "path": "https://data.api.abs.gov.au/rest/data/ABS,ERP_COB/TOT.1+2+3..AUS.A?format=csvfilewithlabels&startPeriod=1996"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 420,
+    "gate": {
+      "resources": {
+        "population-by-country-of-birth": {
+          "key": [
+            "year",
+            "country_code"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 7650
+        },
+        "born-overseas": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 135
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "population-by-country-of-birth",
+      "path": "data/population-by-country-of-birth.csv",
+      "title": "People living in Australia by country of birth and sex, every year since 1996",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Figures are for 30 June."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Four-digit country code used by the Australian Bureau of Statistics (Standard Australian Classification of Countries, 2016). It is not an ISO code."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, territory or part of the United Kingdom where the person was born, as named by the Australian Bureau of Statistics. Australia is one of the rows; there are no rows for totals or groups of countries. 'nec' means other places in that area not listed separately."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Part of the world the birthplace is in, from the first digit of the country code. Australia itself is in Oceania and Antarctica.",
+            "constraints": {
+              "enum": [
+                "Oceania and Antarctica",
+                "North-West Europe",
+                "Southern and Eastern Europe",
+                "North Africa and the Middle East",
+                "South-East Asia",
+                "North-East Asia",
+                "Southern and Central Asia",
+                "Americas",
+                "Sub-Saharan Africa"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "People born there and living in Australia, estimated and rounded to the nearest 10.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "males",
+            "type": "integer",
+            "description": "Men and boys among them, rounded to the nearest 10.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "females",
+            "type": "integer",
+            "description": "Women and girls among them, rounded to the nearest 10.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "born-overseas",
+      "path": "data/born-overseas.csv",
+      "title": "People living in Australia who were born overseas, number and share since 1891",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. From 1992, figures are for 30 June."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "Census: based on census counts, with the years between censuses filled in (1891 to 1991). Estimated resident population: the yearly population estimate (from 1992).",
+            "constraints": {
+              "enum": [
+                "Census",
+                "Estimated resident population"
+              ]
+            }
+          },
+          {
+            "name": "total_population",
+            "type": "integer",
+            "description": "Everyone living in Australia, rounded to the nearest 10. Blank before 1996."
+          },
+          {
+            "name": "born_in_australia",
+            "type": "integer",
+            "description": "People born in Australia, including Norfolk Island from 2016. To the nearest 10,000 before 1996 and the nearest 10 from 1996."
+          },
+          {
+            "name": "born_overseas",
+            "type": "integer",
+            "description": "People born in any other country. To the nearest 10,000 before 1996; from 1996, total population minus people born in Australia, which can differ from the published figure by 10."
+          },
+          {
+            "name": "born_overseas_percent",
+            "type": "number",
+            "description": "People born overseas as a percentage of the population, as published."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "top-birthplaces",
+      "title": "India has drawn level with England as Australia's top overseas birthplace, at about 970,000 each",
+      "description": "People living in Australia who were born in India, England, China, New Zealand and Italy, at 30 June each year. In 1996 there were about 80,000 people born in India and 960,000 born in England.",
+      "resources": [
+        "population-by-country-of-birth"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "India",
+                "England",
+                "China (excludes SARs and Taiwan)",
+                "New Zealand",
+                "Italy"
+              ]
+            }
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.population)",
+            "as": "people"
+          },
+          {
+            "calculate": "datum.country == 'China (excludes SARs and Taiwan)' ? 'China' : datum.country",
+            "as": "birthplace"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d",
+              "tickCount": 7,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1996,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "people",
+            "type": "quantitative",
+            "axis": {
+              "title": "People living in Australia, by birthplace",
+              "format": ",d",
+              "tickCount": 6
+            },
+            "scale": {
+              "domainMin": 0
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "detail": {
+                "field": "birthplace"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.birthplace == 'India'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.birthplace == 'India'",
+                  "value": 2.8
+                },
+                "value": 1.6
+              },
+              "tooltip": [
+                {
+                  "field": "birthplace",
+                  "title": "Born in"
+                },
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "people",
+                  "title": "People",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.birthplace != 'England' && datum.birthplace != 'India'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "birthplace"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last && datum.birthplace == 'India'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": 0,
+              "fontSize": 12,
+              "color": "#111827",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "birthplace"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2005 && datum.birthplace == 'England'"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": -12,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "birthplace"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "born-overseas-share",
+      "title": "32% of people in Australia were born overseas in 2025, the highest share since 1891",
+      "description": "Share of Australia's population born in another country. It fell to 10% in 1947 and has more than tripled since. Figures up to 1991 are based on census counts; later ones are yearly population estimates.",
+      "resources": [
+        "born-overseas"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.born_overseas_percent)",
+            "as": "share"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.basis == 'Census' ? 'Based on census counts' : 'Yearly population estimates'",
+            "as": "source"
+          },
+          {
+            "calculate": "datum.yr + ': ' + format(datum.share, '.0f') + '%'",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year",
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1891,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "share",
+            "type": "quantitative",
+            "axis": {
+              "title": "Born overseas (% of population)",
+              "tickCount": 7
+            },
+            "scale": {
+              "domain": [
+                0,
+                36
+              ],
+              "nice": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4
+            },
+            "encoding": {
+              "color": {
+                "field": "source",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Based on census counts",
+                    "Yearly population estimates"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "share",
+                  "title": "Born overseas (%)",
+                  "format": ".1f"
+                },
+                {
+                  "field": "source",
+                  "title": "Source"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1891"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "dy": -6,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1947"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": 16,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "right",
+              "dx": -2,
+              "dy": -10,
+              "fontSize": 12,
+              "color": "#111827",
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
